@@ -1,0 +1,28 @@
+﻿// Հայաստանի քաղաքները. բանալին պահվում է բազայում, անունը ցույց է տրվում ընտրված լեզվով
+export const CITIES = [
+  ["yerevan", "Երևան", "Ереван", "Yerevan"],
+  ["gyumri", "Գյումրի", "Гюмри", "Gyumri"],
+  ["vanadzor", "Վանաձոր", "Ванадзор", "Vanadzor"],
+  ["vagharshapat", "Վաղարշապատ (Էջմիածին)", "Вагаршапат (Эчмиадзин)", "Vagharshapat (Etchmiadzin)"],
+  ["abovyan", "Աբովյան", "Абовян", "Abovyan"],
+  ["hrazdan", "Հրազդան", "Раздан", "Hrazdan"],
+  ["kapan", "Կապան", "Капан", "Kapan"],
+  ["armavir", "Արմավիր", "Армавир", "Armavir"],
+  ["artashat", "Արտաշատ", "Арташат", "Artashat"],
+  ["ashtarak", "Աշտարակ", "Аштарак", "Ashtarak"],
+  ["gavar", "Գավառ", "Гавар", "Gavar"],
+  ["goris", "Գորիս", "Горис", "Goris"],
+  ["dilijan", "Դիլիջան", "Дилижан", "Dilijan"],
+  ["ijevan", "Իջևան", "Иджеван", "Ijevan"],
+  ["sevan", "Սևան", "Севан", "Sevan"],
+  ["jermuk", "Ջերմուկ", "Джермук", "Jermuk"],
+  ["tsaghkadzor", "Ծաղկաձոր", "Цахкадзор", "Tsaghkadzor"],
+  ["sisian", "Սիսիան", "Сисиан", "Sisian"],
+  ["stepanavan", "Ստեփանավան", "Степанаван", "Stepanavan"],
+  ["yeghegnadzor", "Եղեգնաձոր", "Ехегнадзор", "Yeghegnadzor"],
+  ["alaverdi", "Ալավերդի", "Алаверди", "Alaverdi"],
+  ["masis", "Մասիս", "Масис", "Masis"],
+  ["charentsavan", "Չարենցավան", "Чаренцаван", "Charentsavan"],
+  ["meghri", "Մեղրի", "Мегри", "Meghri"],
+].map(([key, hy, ru, en]) => ({ key, names: { hy, ru, en } }));
+

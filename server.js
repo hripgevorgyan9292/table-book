@@ -246,7 +246,7 @@ if (!restaurantColumns.includes('city')) {
   db.exec("ALTER TABLE restaurants ADD COLUMN city TEXT NOT NULL DEFAULT 'yerevan'");
 }
 
-// Cities of Armenia a restaurant can be in (the names are translated on the pages, see i18n.js)
+// Cities of Armenia a restaurant can be in (the names are translated on the pages, see client/src/i18n/cities.js)
 const CITIES = [
   'yerevan', 'gyumri', 'vanadzor', 'vagharshapat', 'abovyan', 'hrazdan', 'kapan', 'armavir',
   'artashat', 'ashtarak', 'gavar', 'goris', 'dilijan', 'ijevan', 'sevan', 'jermuk',
@@ -1672,18 +1672,30 @@ function notificationsFor(audience, userId) {
 
 // ---------- Static files ----------
 
+// The React pages built by `npm run build` (client/dist)
+const CLIENT_DIR = path.join(ROOT, 'client', 'dist');
+
 function serveStatic(res, urlPath) {
-  const filePath = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
-  const relative = path.relative(ROOT, filePath);
+  // The pages are not built yet: say how to build them
+  if (!fs.existsSync(path.join(CLIENT_DIR, 'index.html'))) {
+    res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Էջերը դեռ build արված չեն։ Գործարկեք `npm run client:install`, ապա `npm run build`, և թարմացրեք էջը։');
+  }
+
+  const filePath = path.join(CLIENT_DIR, urlPath === '/' ? 'index.html' : urlPath);
+  const relative = path.relative(CLIENT_DIR, filePath);
   const parts = relative.split(path.sep);
 
-  // Block requests that escape the project folder, hidden files (.git) and the database folder
-  if (relative.startsWith('..') || path.isAbsolute(relative) || parts.some((p) => p.startsWith('.')) || parts[0] === 'data') {
+  // Block requests that escape the pages folder and hidden files
+  if (relative.startsWith('..') || path.isAbsolute(relative) || parts.some((p) => p.startsWith('.'))) {
     res.writeHead(403);
     return res.end('Forbidden');
   }
 
   fs.readFile(filePath, (err, data) => {
+    // React pages (/admin, /pay) have no file of their own: React Router shows them from index.html.
+    // The old addresses (admin.html, pay.html) also go there, and React Router redirects them
+    if (err && ['', '.html'].includes(path.extname(filePath))) return serveStatic(res, '/');
     if (err) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       return res.end('Not found');

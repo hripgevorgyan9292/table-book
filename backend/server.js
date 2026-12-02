@@ -246,7 +246,7 @@ if (!restaurantColumns.includes('city')) {
   db.exec("ALTER TABLE restaurants ADD COLUMN city TEXT NOT NULL DEFAULT 'yerevan'");
 }
 
-// Cities of Armenia a restaurant can be in (the names are translated on the pages, see client/src/i18n/cities.js)
+// Cities of Armenia a restaurant can be in (the names are translated on the pages, see frontend/src/i18n/cities.js)
 const CITIES = [
   'yerevan', 'gyumri', 'vanadzor', 'vagharshapat', 'abovyan', 'hrazdan', 'kapan', 'armavir',
   'artashat', 'ashtarak', 'gavar', 'goris', 'dilijan', 'ijevan', 'sevan', 'jermuk',
@@ -1672,14 +1672,14 @@ function notificationsFor(audience, userId) {
 
 // ---------- Static files ----------
 
-// The React pages built by `npm run build` (client/dist)
-const CLIENT_DIR = path.join(ROOT, 'client', 'dist');
+// The React pages built by `npm run build` (frontend/dist, next to the backend folder)
+const CLIENT_DIR = path.join(ROOT, '..', 'frontend', 'dist');
 
 function serveStatic(res, urlPath) {
   // The pages are not built yet: say how to build them
   if (!fs.existsSync(path.join(CLIENT_DIR, 'index.html'))) {
     res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('Էջերը դեռ build արված չեն։ Գործարկեք `npm run client:install`, ապա `npm run build`, և թարմացրեք էջը։');
+    return res.end('Էջերը դեռ build արված չեն։ Գործարկեք `npm run frontend:install`, ապա `npm run build`, և թարմացրեք էջը։');
   }
 
   const filePath = path.join(CLIENT_DIR, urlPath === '/' ? 'index.html' : urlPath);

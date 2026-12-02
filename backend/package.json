@@ -6,9 +6,9 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
     "dev": "node --watch --env-file-if-exists=.env server.js",
-    "client:install": "npm --prefix client install",
-    "client:dev": "npm --prefix client run dev",
-    "build": "npm --prefix client run build",
+    "frontend:install": "npm --prefix ../frontend install",
+    "frontend:dev": "npm --prefix ../frontend run dev",
+    "build": "npm --prefix ../frontend run build",
     "make-admin": "node make-admin.js",
     "seed": "node seeders/super-admin.js",
     "seed:restaurants": "node seeders/restaurants.js",

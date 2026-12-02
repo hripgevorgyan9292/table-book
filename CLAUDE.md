@@ -27,6 +27,14 @@
   - `frontend/src/i18n/`. բոլոր տեքստերը երեք լեզվով (`translations.js`), քաղաքները (`cities.js`), սերվերի հայերեն սխալների թարգմանությունը (`serverMessages.js`) և `useLanguage()`-ը (`LanguageContext.jsx`)։
   - `frontend/src/auth/createAuth.js`. մուտքի թոքենները (`userAuth`, `adminAuth`)։
 - `docs/PLAN.md`. նախագծի պլանը։
+- Բազայի աղյուսակները ստեղծվում են `backend/server.js`-ում (առանձին `.sql` ֆայլ չկա)։
+
+## Կառուցվածք
+
+- Սերվերի կոդը գրիր միայն `backend/`-ում, էջերի կոդը՝ միայն `frontend/`-ում։
+- `npm` հրամանները գործարկիր համապատասխան թղթապանակում (`backend/` կամ `frontend/`)։
+- Նոր փաստաթղթերը դիր `docs/`-ում։
+- Արմատում (`table-book/`) նոր ֆայլեր մի ստեղծիր առանց խնդրելու։
 
 ## Տեխնիկական կանոններ
 

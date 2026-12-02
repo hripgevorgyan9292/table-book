@@ -13,29 +13,31 @@
 
 ## Նախագծի կառուցվածքը
 
-- `server.js`. սերվերը (Node.js, առանց արտաքին գրադարանների)՝ API, SQLite բազա (`node:sqlite`), JWT մուտք։ Էջերը տալիս է `client/dist`-ից։
-- `client/`. էջերը React-ով (Vite, React Router)։ `npm run build`-ը ստեղծում է `client/dist`-ը։
-  - `client/src/pages/HomePage.jsx` + `pages/home/`. գլխավոր էջը՝ հյուրերի համար (`/`)։
-  - `client/src/pages/AdminPage.jsx` + `pages/admin/`. ադմին պանելը (`/admin`)։
-  - `client/src/pages/PayPage.jsx`. կանխավճարի փորձնական վճարման էջը (`/pay?id=...`)։
-  - `client/src/components/`. ընդհանուր կոմպոնենտներ (ծանուցումներ, toast, լեզու, պատվերի փուլեր, ճաշացանկ)։
-  - `client/src/style.css`. բոլոր էջերի ոճը։
-  - `client/src/i18n/`. բոլոր տեքստերը երեք լեզվով (`translations.js`), քաղաքները (`cities.js`), սերվերի հայերեն սխալների թարգմանությունը (`serverMessages.js`) և `useLanguage()`-ը (`LanguageContext.jsx`)։
-  - `client/src/auth/createAuth.js`. մուտքի թոքենները (`userAuth`, `adminAuth`)։
-- `seeders/`. լրացուցիչ տվյալների հրամաններ (`npm run seed`, `seed:restaurants`, `seed:menus`, `seed:dish-photos`)։
-- `data/`. տվյալների բազան (`tablebook.db`) և JWT բանալին (`jwt-secret`)։
-- `.env`. կարգավորումները (`PORT`, `JWT_SECRET`)։ `npm start`-ը կարդում է այն (`node --env-file-if-exists=.env`)։ Եթե `JWT_SECRET` կա `.env`-ում, սերվերն օգտագործում է այն, ոչ թե `data/jwt-secret`-ը։
+- `backend/`. սերվերի կողմը։ Բոլոր `npm` հրամանները (`npm start`, `npm run dev`, `npm run build`, seeder-ները) գործարկվում են այստեղ։
+  - `backend/server.js`. սերվերը (Node.js, առանց արտաքին գրադարանների)՝ API, SQLite բազա (`node:sqlite`), JWT մուտք։ Էջերը տալիս է `frontend/dist`-ից։
+  - `backend/seeders/`. լրացուցիչ տվյալների հրամաններ (`npm run seed`, `seed:restaurants`, `seed:menus`, `seed:dish-photos`)։
+  - `backend/data/`. տվյալների բազան (`tablebook.db`) և JWT բանալին (`jwt-secret`)։
+  - `backend/.env`. կարգավորումները (`PORT`, `JWT_SECRET`)։ `npm start`-ը կարդում է այն (`node --env-file-if-exists=.env`)։ Եթե `JWT_SECRET` կա `.env`-ում, սերվերն օգտագործում է այն, ոչ թե `data/jwt-secret`-ը։
+- `frontend/`. էջերը React-ով (Vite, React Router)։ `npm run build`-ը ստեղծում է `frontend/dist`-ը։
+  - `frontend/src/pages/HomePage.jsx` + `pages/home/`. գլխավոր էջը՝ հյուրերի համար (`/`)։
+  - `frontend/src/pages/AdminPage.jsx` + `pages/admin/`. ադմին պանելը (`/admin`)։
+  - `frontend/src/pages/PayPage.jsx`. կանխավճարի փորձնական վճարման էջը (`/pay?id=...`)։
+  - `frontend/src/components/`. ընդհանուր կոմպոնենտներ (ծանուցումներ, toast, լեզու, պատվերի փուլեր, ճաշացանկ)։
+  - `frontend/src/style.css`. բոլոր էջերի ոճը։
+  - `frontend/src/i18n/`. բոլոր տեքստերը երեք լեզվով (`translations.js`), քաղաքները (`cities.js`), սերվերի հայերեն սխալների թարգմանությունը (`serverMessages.js`) և `useLanguage()`-ը (`LanguageContext.jsx`)։
+  - `frontend/src/auth/createAuth.js`. մուտքի թոքենները (`userAuth`, `adminAuth`)։
+- `docs/PLAN.md`. նախագծի պլանը։
 
 ## Տեխնիկական կանոններ
 
-- **Նոր տեքստ** ավելացնելիս այն գրիր `client/src/i18n/translations.js`-ում **բոլոր երեք լեզվով**։ Սերվերի նոր հայերեն սխալի համար ավելացրու նաև թարգմանություն `client/src/i18n/serverMessages.js`-ում։
-- Էջերը փոխելուց հետո պետք է **`npm run build`**, որ `npm start`-ը ցույց տա նոր տարբերակը։ Աշխատանքի ժամանակ կարելի է օգտագործել `npm run client:dev`-ը (http://localhost:5173), որը թարմանում է ինքն իրեն։
+- **Նոր տեքստ** ավելացնելիս այն գրիր `frontend/src/i18n/translations.js`-ում **բոլոր երեք լեզվով**։ Սերվերի նոր հայերեն սխալի համար ավելացրու նաև թարգմանություն `frontend/src/i18n/serverMessages.js`-ում։
+- Էջերը փոխելուց հետո պետք է **`npm run build`**, որ `npm start`-ը ցույց տա նոր տարբերակը։ Աշխատանքի ժամանակ կարելի է օգտագործել `npm run frontend:dev`-ը (http://localhost:5173), որը թարմանում է ինքն իրեն։
 - **Բազայի նոր սյունակ** ավելացրու միգրացիայով (`PRAGMA table_info` + `ALTER TABLE`), որ եղած բազան չկորչի։
-- **Փորձարկումներն արա բազայի պատճենի վրա** (առանձին թղթապանակում և այլ պորտով, օրինակ՝ 3001), ոչ թե օգտատիրոջ իրական `data/tablebook.db`-ում։ Փորձից հետո պատճենը ջնջիր։
+- **Փորձարկումներն արա բազայի պատճենի վրա** (առանձին թղթապանակում և այլ պորտով, օրինակ՝ 3001), ոչ թե օգտատիրոջ իրական `backend/data/tablebook.db`-ում։ Փորձից հետո պատճենը ջնջիր։
 - `server.js`-ը փոխելուց հետո սերվերը պետք է **վերագործարկել**։
 - Ադմինի գործողությունները ստուգվում են **սերվերում** (`requireAdmin`)։ Միայն էջում կոճակը թաքցնելը բավական չէ։
 - Էջում օգտատիրոջ տվյալները ցույց տուր սովորական JSX տեքստով (`{booking.name}`). React-ը դրանք ինքն է պաշտպանում։ **Մի օգտագործիր `dangerouslySetInnerHTML`։**
-- **Չուղարկել GitHub.** `data/` թղթապանակը, `.env` ֆայլը, գաղտնաբառեր, JWT բանալին։ Super Admin-ի գաղտնաբառը ցույց է տրվում միայն տերմինալում, մեկ անգամ։
+- **Չուղարկել GitHub.** `backend/data/` թղթապանակը, `backend/.env` ֆայլը, գաղտնաբառեր, JWT բանալին։ Super Admin-ի գաղտնաբառը ցույց է տրվում միայն տերմինալում, մեկ անգամ։
 - **Նոր գաղտնի կամ փոփոխվող կարգավորում** (բանալի, պորտ) գրիր `.env`-ում և կարդա `process.env`-ով։ Այն երբեք չգրես կոդում։ `.env`-ի պարունակությունը (հատկապես `JWT_SECRET`-ը) ցույց մի տուր պատասխաններում։
 - Էջերի տեսքը ստուգիր և՛ **բաց**, և՛ **մուգ** ռեժիմում, և՛ համակարգչի, և՛ հեռախոսի (375px) չափով։
 
@@ -47,4 +49,4 @@
 - Կանխավճարը 5000 դրամ է։ Չվճարված ամրագրումը 15 րոպե անց չեղարկվում է։
 - Մերժված ամրագրումը ջնջվում է 2 րոպե անց, իսկ ծանուցումները՝ 48 ժամ անց։
 - Գլխավոր էջի և ադմին էջի մուտքերը **առանձին են** (`localStorage`-ում տարբեր թոքեններ՝ `access_token`/`refresh_token` և `admin_access_token`/`admin_refresh_token`)։ Ադմին էջը հյուրերին չի ընդունում։
-- Թոքենները ուղարկվում են `Authorization: Bearer ...` header-ով։ Էջերում API հարցումները արվում են `userAuth.fetch`-ով կամ `adminAuth.fetch`-ով (`client/src/auth/createAuth.js`), ոչ թե սովորական `fetch`-ով։
+- Թոքենները ուղարկվում են `Authorization: Bearer ...` header-ով։ Էջերում API հարցումները արվում են `userAuth.fetch`-ով կամ `adminAuth.fetch`-ով (`frontend/src/auth/createAuth.js`), ոչ թե սովորական `fetch`-ով։

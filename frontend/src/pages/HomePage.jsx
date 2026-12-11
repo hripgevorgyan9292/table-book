@@ -18,6 +18,7 @@ import TablePanel from "./home/TablePanel.jsx";
 import MenuModal from "./home/MenuModal.jsx";
 import ExtendModal from "./home/ExtendModal.jsx";
 import Footer from "./home/Footer.jsx";
+import WeatherBadge from "../components/WeatherBadge.jsx";
 import {
   MAX_DISH_QTY, RESTAURANTS_REFRESH_MS, bookingState, cartLines, fixTime, inCity,
   initialDateTime, pickShownRestaurants, postJson, timeRange,
@@ -559,6 +560,7 @@ export default function HomePage() {
             <div className="container">
               <h1>{t("heroTitle")}</h1>
               <p>{t("heroText")}</p>
+              <WeatherBadge />
             </div>
           </div>
 

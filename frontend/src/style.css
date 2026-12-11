@@ -3390,3 +3390,6 @@ header .container { max-width: 1280px; }
 @media (max-width: 480px) {
   .order-stages { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Եղանակ */
+.hero .weather-badge { margin-top: 12px; font-size: 0.85rem; overflow-wrap: anywhere; }
